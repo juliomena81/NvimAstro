@@ -2,7 +2,7 @@
 return {
   'folke/snacks.nvim',
   priority = 1000,
-  lazy = false, -- necesario para vim.notify y los módulos de UI
+  lazy = false, -- required for vim.notify and UI modules
   opts = {
     input = { enabled = true },
     indent = { enabled = true },
