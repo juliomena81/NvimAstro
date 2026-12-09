@@ -84,7 +84,7 @@ Mason takes care of the rest: `lua_ls`, `pyright`, `ruff`, `ts_ls`, `cssls`,
 mv ~/.config/nvim ~/.config/nvim.bak
 
 # 2) Clone this repository
-git clone https://github.com/juliomena81/nvim.git ~/.config/nvim
+git clone https://github.com/juliomena81/NvimAstro.git ~/.config/nvim
 
 # 3) Start Neovim: lazy.nvim installs itself
 nvim
@@ -132,19 +132,6 @@ For a reproducible installation, the repository includes `lazy-lock.json`:
 The `usr` namespace avoids collisions with plugin modules: everything proper is
 `require('usr...')`.
 
-### Design decisions
-
-- **One tool per function**: snacks provides notifier/indent/words, but the
-  picker is fzf-lua, tree is neo-tree and terminal is toggleterm.
-- **Lazy loading**: specs use `event`, `cmd`, `keys` or `ft`; the boot
-  does not block with plugins that are not used.
-- **Native API**: LSP is configured with `vim.lsp.config` and enabled with
-  `vim.lsp.enable`; Mason only installs binaries.
-- **Centralized format** in conform; Astro's LSP formats `.astro` with its
-  own Prettier + plugin.
-
----
-
 ## Languages
 
 | Language       | LSP                                               | Formatting                  | Extras                            |
@@ -165,9 +152,7 @@ Astro and Svelte use the project's local TypeScript; if it is not found, they fa
 
 ## Shortcuts
 
-`<leader>` is **Space**. Pressing it and waiting will cause `which-key` to display the available groups.
-The complete reference can be found in [`CHEATSHEET.md`](CHEATSHEET.md), which can be opened using
-`:Cheatsheet`.
+Pressing `<leader>` (**spacebar**) opens `which-key`, showing the available groups.
 
 | Shortcut                          | Action                                           |
 | --------------------------------- | ------------------------------------------------ |
@@ -189,20 +174,14 @@ The complete reference can be found in [`CHEATSHEET.md`](CHEATSHEET.md), which c
 
 ## Transparent background
 
-The theme starts **transparent**, but only the background of the editor: the bar
-state remains solid so that it can be read well.
-
 - `:Transparency` or `<leader>ut` toggle transparent/solid hot.
 - `vim.g.transparent = false` in `init.lua` makes it boot opaque.
 - Transparency is applied by `usr/core/transparency.lua`: saves colors
   'Normal' originals, floats, neo-tree, fzf-lua, snacks, Trouble, which-key
   and Mason, and restores them upon deactivation.
-- Lualine does not define theme: use `theme = 'auto'` and Catppuccin exposes
-  `catppuccin-mocha` (the name of the colorscheme), so it inherits the colors
-  automatically.
 
 You need **your terminal** to have a transparent background (for example
-`background_opacity` in Alacritty/kitty/wezterm).
+`background_opacity` in Alacritty/kitty/wezterm,foot).
 
 ---
 
@@ -230,9 +209,6 @@ With the `.spl` present, `spelllang` = `es,en` (Spanish first); if not, `en`.
 
 `zg` writes to `spell/es.utf-8.add` and Neovim compiles `*.add.spl` separately:
 Official dictionaries are never overwritten.
-
-> If you don't want to version the dictionaries (2.5 MB), add `spell/` to
-> `.gitignore`.
 
 ---
 
@@ -277,8 +253,6 @@ optional images/PDF/Mermaid (snacks.image off) and lockfile
 - **Mason fails to install anything**: `node`, `npm`, or `unzip` are missing.
 - **Terminal doesn't open via a keybinding**: Use `Ctrl+t` or `:Term`; some
   key combinations are intercepted by the host terminal.
-- **No Spanish suggestions appear**: `es.utf-8.sug` is missing.
-- **Background is not transparent**: Your terminal does not have opacity configured.
 
 ---
 
